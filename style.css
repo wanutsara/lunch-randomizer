@@ -1,0 +1,161 @@
+:root {
+  --primary-color: #ff858a;
+  --secondary-color: #fecfef;
+  --bg-color: #fff9f9;
+  --text-color: #333;
+  --card-bg: #ffffff;
+  --border-color: #333;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Mali', cursive;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* doodle background pattern */
+  background-image: radial-gradient(var(--secondary-color) 2px, transparent 2px);
+  background-size: 20px 20px;
+}
+
+.container {
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  background-color: var(--card-bg);
+  padding: 30px 20px;
+  border-radius: 20px;
+  border: 4px solid var(--border-color);
+  box-shadow: 8px 8px 0px var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 5px;
+  color: var(--primary-color);
+  text-shadow: 2px 2px 0px var(--border-color);
+  -webkit-text-stroke: 1.5px var(--border-color);
+}
+
+header p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+.food-display {
+  margin-bottom: 30px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.food-image-placeholder, .food-image {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 4px solid var(--border-color);
+  background-color: var(--secondary-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 5rem;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  box-shadow: 4px 4px 0px var(--border-color);
+  transition: transform 0.3s;
+}
+
+.food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.food-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  -webkit-text-stroke: 0.5px var(--border-color);
+}
+
+.food-caption {
+  font-size: 1.1rem;
+  color: #666;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.random-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: 4px solid var(--border-color);
+  padding: 15px 30px;
+  font-size: 1.5rem;
+  font-family: 'Mali', cursive;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px var(--border-color);
+  transition: all 0.1s;
+}
+
+.random-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--border-color);
+}
+
+.random-btn:hover {
+  background-color: #ff6b72;
+}
+
+footer {
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* Animations */
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-2deg); }
+  20% { transform: translate(-3px, 0px) rotate(2deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(2deg); }
+  50% { transform: translate(-1px, 2px) rotate(-2deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-2deg); }
+  80% { transform: translate(-1px, -1px) rotate(2deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-2deg); }
+}
+
+.shaking {
+  animation: shake 0.4s;
+  animation-iteration-count: infinite;
+}
+
+.pop-in {
+  animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
